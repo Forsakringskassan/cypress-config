@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.11.2](https://github.com/Forsakringskassan/cypress-config/compare/v1.11.1...v1.11.2) (2026-11-29)
+
+### Bug Fixes
+
+* fix cypress `* is not a valid URL` ([a3378d4](https://github.com/Forsakringskassan/cypress-config/commit/a3378d43dff4ac014782860a2b47c6a5110a6678)), closes [cypress-io/cypress#35195](https://github.com/cypress-io/cypress/issues/35195)
+
 ## [1.11.1](https://github.com/Forsakringskassan/cypress-config/compare/v1.11.0...v1.11.1) (2026-11-20)
 
 ### Bug Fixes
