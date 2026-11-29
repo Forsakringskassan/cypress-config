@@ -80,6 +80,7 @@ const htmlValidateOptions = (pkg?: PackageJson): CypressHtmlValidateOptions => {
 export function htmlValidatePlugin(
     on: Cypress.PluginEvents,
     cypressConfig: Cypress.PluginConfigOptions,
+    /* eslint-disable-next-line unicorn/prefer-options-parameter -- matches upstream and would be breaking but should be done */
     userConfig?: ConfigData,
     userOptions?: CypressHtmlValidateOptions,
 ): Promise<Cypress.PluginConfigOptions> {
