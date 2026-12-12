@@ -96,7 +96,7 @@
     "@types/node": "22.20.7",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitejs/plugin-vue": "6.1.1",
-    "cypress": "16.5.0",
+    "cypress": "16.5.1",
     "esbuild": "0.28.2",
     "html-validate": "11.27.0",
     "is-ci": "4.1.0",
