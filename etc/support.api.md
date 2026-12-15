@@ -11,6 +11,9 @@ import { Plugin } from 'vue';
 // @public
 export function configure(options: {
     fkuiVue?: typeof FkuiVue;
+    component?: {
+        css?: string;
+    };
     resetEmulatedMedia: boolean;
     afterEach: {
         htmlvalidate: boolean;

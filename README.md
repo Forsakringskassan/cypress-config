@@ -70,6 +70,23 @@ await configure({
 - `resetEmulatedMedia` - When enabled, any emulated CSS media features will be reset between runs.
 - `afterEach` - Enables features to automatically run after each test. See the various components for details.
 
+To apply global CSS in component tests, pass its contents through the optional
+`component.css` setting:
+
+```ts
+import { configure } from "@forsakringskassan/cypress-config/support";
+
+await configure({
+    component: {
+        css: "body { font-family: sans-serif; }",
+    },
+    resetEmulatedMedia: true,
+    afterEach: {
+        htmlvalidate: true,
+    },
+});
+```
+
 For component tests a preconfigured `mount` function is available.
 It adds the following Vue plugins from `@fkui/vue`:
 
