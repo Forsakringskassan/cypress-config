@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.11.3](https://github.com/Forsakringskassan/cypress-config/compare/v1.11.2...v1.11.3) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency cypress-html-validate to v9.2.1 ([964a69a](https://github.com/Forsakringskassan/cypress-config/commit/964a69a78c9c7e69ef089ba8b1a8454c6dfeea4a))
+
 ## [1.11.2](https://github.com/Forsakringskassan/cypress-config/compare/v1.11.1...v1.11.2) (2026-11-29)
 
 ### Bug Fixes
