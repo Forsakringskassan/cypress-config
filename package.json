@@ -73,7 +73,7 @@
   "dependencies": {
     "@forsakringskassan/cypress-axe": "5.1.7",
     "@forsakringskassan/get-application-slug": "1.2.1",
-    "cypress-html-validate": "9.2.0",
+    "cypress-html-validate": "9.2.1",
     "deepmerge": "4.3.1",
     "mocha-multi-reporters": "1.5.2"
   },
