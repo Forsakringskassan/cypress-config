@@ -49,9 +49,17 @@ export function defineConfig(rootDir: string, userConfig?: Omit<ConfigOptions, "
 }): Readonly<ConfigOptions>;
 
 // @public
-export function docsGeneratorPlugin<T extends unknown[]>(_on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions, docs: {
+export function docsGeneratorPlugin(on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions, options: DocsGeneratorPluginOptions): Promise<Cypress.PluginConfigOptions>;
+
+// @public
+export function docsGeneratorPlugin<T extends unknown[]>(on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions, docs: {
     manifest(sourceFiles: T): Promise<unknown>;
 }, sourceFiles: T): Promise<Cypress.PluginConfigOptions>;
+
+// @public
+export interface DocsGeneratorPluginOptions {
+    filename: string;
+}
 
 // @public
 export function htmlValidatePlugin(on: Cypress.PluginEvents, cypressConfig: Cypress.PluginConfigOptions, userConfig?: ConfigData, userOptions?: CypressHtmlValidateOptions): Promise<Cypress.PluginConfigOptions>;
