@@ -186,6 +186,28 @@ export default defineConfig(import.meta.dirname, {
 });
 ```
 
+If the manifest has already been written to a JSON file (using `manifestProcessor({ json })` from `@forsakringskassan/docs-generator`), you can pass the filename instead of the generator:
+
+```ts
+import {
+    defineConfig,
+    docsGeneratorPlugin,
+} from "@forsakringskassan/cypress-config";
+
+export default defineConfig(import.meta.dirname, {
+    e2e: {
+        async setupNodeEvents(on, config) {
+            config = await docsGeneratorPlugin(on, config, {
+                filename: "temp/manifest.json",
+            });
+            return config;
+        },
+    },
+});
+```
+
+A relative `filename` is resolved against the Cypress `projectRoot`.
+
 The pages are retrieved using `Cypress.expose("pages")` which contains additional information:
 
 ```ts
