@@ -29,12 +29,14 @@ export type MountFn = (
  * @public
  * @since v1.9.0
  */
-export async function createMount(options?: {
-    fkuiVue?: typeof FkuiVue;
-    failOnWarning?: boolean;
-}): Promise<MountFn> {
+export async function createMount(
+    options: {
+        fkuiVue?: typeof FkuiVue;
+        failOnWarning?: boolean;
+    } = {},
+): Promise<MountFn> {
     const { fkuiVue = await import("@fkui/vue"), failOnWarning = true } =
-        options ?? {};
+        options;
     const {
         FormatPlugin,
         TestPlugin,
@@ -50,9 +52,8 @@ export async function createMount(options?: {
     ];
     return (
         component: Parameters<typeof originalMount>[0],
-        options?: NonNullable<Parameters<typeof originalMount>[1]>,
+        options: NonNullable<Parameters<typeof originalMount>[1]> = {},
     ): ReturnType<typeof originalMount> => {
-        options ??= {};
         options.global ??= {};
         options.global.plugins ??= [];
         options.global.config ??= {};
