@@ -98,7 +98,7 @@
     "@vitejs/plugin-vue": "6.1.1",
     "cypress": "16.6.0",
     "esbuild": "0.28.2",
-    "html-validate": "11.27.0",
+    "html-validate": "11.29.0",
     "is-ci": "4.1.0",
     "npm-pkg-lint": "5.6.9",
     "typescript": "npm:@typescript/typescript6@6.0.2",
