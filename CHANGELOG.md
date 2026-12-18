@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [1.12.0](https://github.com/Forsakringskassan/cypress-config/compare/v1.11.3...v1.12.0) (2026-12-18)
+
+### Features
+
+* `docsGeneratorPlugin` can read a prebuilt manifest file ([2a37dac](https://github.com/Forsakringskassan/cypress-config/commit/2a37dac3a42da604de5d089e3e19298366c62ad8))
+
 ## [1.11.3](https://github.com/Forsakringskassan/cypress-config/compare/v1.11.2...v1.11.3) (2026-12-16)
 
 ### Bug Fixes

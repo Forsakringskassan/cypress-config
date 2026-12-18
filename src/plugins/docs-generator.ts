@@ -6,7 +6,7 @@ import { type Manifest } from "@forsakringskassan/docs-generator";
  * Options for {@link (docsGeneratorPlugin:1)} when using a prebuilt manifest.
  *
  * @public
- * @since %version%
+ * @since v1.12.0
  */
 export interface DocsGeneratorPluginOptions {
     /**
@@ -60,7 +60,7 @@ function exposePages(
  * `@forsakringskassan/docs-generator`.
  *
  * @public
- * @since %version%
+ * @since v1.12.0
  * @param on - Cypress `on` callback from `setupNodeEvents`.
  * @param config - Cypress `config` parameter from `setupNodeEvents`.
  * @param options - Options with the filename of the prebuilt manifest.
