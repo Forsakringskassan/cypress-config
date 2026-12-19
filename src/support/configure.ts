@@ -33,6 +33,9 @@ export async function configure(options: {
      * error message and stack) and a root `after()` hook fails the spec,
      * listing every recorded exception, even if the test passed on retry.
      *
+     * Use `suppressUncaughtException()` to allow a specific exception in a
+     * test.
+     *
      * @since v1.13.0
      */
     failOnUncaughtException?: boolean;

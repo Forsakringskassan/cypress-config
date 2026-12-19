@@ -89,8 +89,26 @@ Since `after all` hooks are never retried this ensures that a test failing with 
         at ...
 ```
 
+To expect an exception in a test use `suppressUncaughtException()`.
+A string must equal the error message exactly and a regular expression is tested against the error message.
+The message is the original error message, without the "The following error originated from your application code" text Cypress adds.
+
+```ts
+import { suppressUncaughtException } from "@forsakringskassan/cypress-config/support";
+
+it("should handle failed request", () => {
+    suppressUncaughtException("Request failed with status code 500");
+    // or
+    suppressUncaughtException(/status code 5\d\d/);
+});
+```
+
+The suppression applies only to the current test (and retry attempt) and must be called from inside a test or a `beforeEach()` hook.
+It works regardless of the `failOnUncaughtException` option.
+
 > [!NOTE]
 > Returning `false` from `cy.on("uncaught:exception")` prevents the current test from failing but the exception is still recorded and fails the spec.
+> Use `suppressUncaughtException()` to expect an exception.
 
 For component tests a preconfigured `mount` function is available.
 It adds the following Vue plugins from `@fkui/vue`:
@@ -104,6 +122,7 @@ Additionally, it also:
 
 - Treats Vue warnings as errors.
   Warnings are collected and the test fails once its commands have finished, listing each warning with its component trace. Warnings emitted after the test finished (e.g. during `afterEach()` teardown) fail the spec in a root `after()` hook instead.
+  To expect a warning call `suppressWarning()` in the test, see below.
 
 To use, edit `cypress/support/component.ts`:
 
@@ -113,6 +132,21 @@ To use, edit `cypress/support/component.ts`:
 +import { configure, mount } from "@forsakringskassan/cypress-config/support";
 
  Cypress.Commands.add("mount", mount);
+```
+
+To expect a Vue warning in a test use `suppressWarning()`.
+A string must equal the warning message exactly and a regular expression is tested against the warning message.
+The suppression applies only to the current test (and retry attempt) and must be called from inside a test or a `beforeEach()` hook.
+
+```ts
+import { suppressWarning } from "@forsakringskassan/cypress-config/support";
+
+it("should warn about missing prop", () => {
+    suppressWarning('Missing required prop: "id"');
+    // or
+    suppressWarning(/Missing required prop/);
+    cy.mount(MyComponent);
+});
 ```
 
 If you need further customization, wrap it in your own custom function:

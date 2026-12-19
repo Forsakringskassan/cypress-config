@@ -4,6 +4,7 @@ import { getCurrentRunnable, getCurrentTest } from "./helpers/get-current-test";
 import { getGlobalStore } from "./helpers/get-global-store";
 import { getTestTitle } from "./helpers/get-test-title";
 import { safeLog } from "./helpers/safe-log";
+import { isSuppressedWarning } from "./suppress";
 
 declare module "./helpers/get-global-store" {
     interface GlobalStore {
@@ -207,6 +208,8 @@ getGlobalStore("vue-warnings-hook", () => {
  * test finished (e.g. during `afterEach()` teardown) fail the spec in a root
  * `after()` hook instead.
  *
+ * Use `suppressWarning()` to allow a specific warning in a test.
+ *
  * @public
  * @since v1.10.0
  */
@@ -218,16 +221,28 @@ export function failOnWarningPlugin(): Plugin {
                 /* record before forwarding: if the previous handler throws
                  * the warning must not be lost */
                 const consoleProps = (): object => ({ message: msg, trace });
-                getVueWarnings().push({
-                    /* outside a test (e.g. root `after()`) use the hook */
-                    test: getTestTitle(
-                        getCurrentTest() ?? getCurrentRunnable(),
-                    ),
-                    message: msg,
-                    trace,
-                    teardown: isTeardown(),
-                });
-                safeLog({ name: "vue warning", message: msg, consoleProps });
+                if (isSuppressedWarning(msg)) {
+                    safeLog({
+                        name: "suppressed vue warning",
+                        message: msg,
+                        consoleProps,
+                    });
+                } else {
+                    getVueWarnings().push({
+                        /* outside a test (e.g. root `after()`) use the hook */
+                        test: getTestTitle(
+                            getCurrentTest() ?? getCurrentRunnable(),
+                        ),
+                        message: msg,
+                        trace,
+                        teardown: isTeardown(),
+                    });
+                    safeLog({
+                        name: "vue warning",
+                        message: msg,
+                        consoleProps,
+                    });
+                }
                 if (originalHandler) {
                     originalHandler(msg, vm, trace);
                 }

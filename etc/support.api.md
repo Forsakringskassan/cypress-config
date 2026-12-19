@@ -33,6 +33,12 @@ export const mount: MountFn;
 // @public (undocumented)
 export type MountFn = (component: Parameters<typeof mount_2>[0], options?: NonNullable<Parameters<typeof mount_2>[1]>) => ReturnType<typeof mount_2>;
 
+// @public
+export function suppressUncaughtException(pattern: string | RegExp): void;
+
+// @public
+export function suppressWarning(pattern: string | RegExp): void;
+
 // (No @packageDocumentation comment for this package)
 
 ```
