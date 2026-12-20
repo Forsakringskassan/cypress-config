@@ -101,7 +101,7 @@
     "html-validate": "11.29.0",
     "is-ci": "4.1.0",
     "memfs": "4.80.1",
-    "npm-pkg-lint": "5.6.10",
+    "npm-pkg-lint": "5.6.11",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.4",
     "vue": "3.5.47"
