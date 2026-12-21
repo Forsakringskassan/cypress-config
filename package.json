@@ -95,7 +95,7 @@
     "@tsconfig/strictest": "2.0.9",
     "@types/node": "22.20.8",
     "@typescript/native": "npm:typescript@7.0.2",
-    "@vitejs/plugin-vue": "6.1.1",
+    "@vitejs/plugin-vue": "6.1.2",
     "cypress": "16.6.0",
     "esbuild": "0.28.2",
     "html-validate": "11.29.0",
