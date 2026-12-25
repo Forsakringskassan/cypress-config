@@ -81,7 +81,7 @@
     "@arethetypeswrong/cli": "0.18.6",
     "@fkui/vue": "7.2.0",
     "@forsakringskassan/commitlint-config": "4.2.8",
-    "@forsakringskassan/docs-generator": "3.34.0",
+    "@forsakringskassan/docs-generator": "3.34.1",
     "@forsakringskassan/eslint-config": "15.15.3",
     "@forsakringskassan/eslint-config-cli": "15.15.0",
     "@forsakringskassan/eslint-config-cypress": "15.15.2",
