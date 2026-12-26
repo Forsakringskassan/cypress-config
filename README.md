@@ -81,6 +81,7 @@ It adds the following Vue plugins from `@fkui/vue`:
 Additionally, it also:
 
 - Treats Vue warnings as errors.
+  Warnings are collected and the test fails once its commands have finished, listing each warning with its component trace. Warnings emitted after the test finished (e.g. during `afterEach()` teardown) fail the spec in a root `after()` hook instead.
 
 To use, edit `cypress/support/component.ts`:
 
