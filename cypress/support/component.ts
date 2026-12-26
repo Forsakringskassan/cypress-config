@@ -3,6 +3,7 @@ import "./component.scss";
 
 await configure({
     resetEmulatedMedia: true,
+    failOnUncaughtException: true,
     afterEach: {
         htmlvalidate: true,
     },

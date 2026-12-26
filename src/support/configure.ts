@@ -3,6 +3,7 @@ import {
     type UseEmulatedMedia,
     useEmulatedMedia,
 } from "../utils/use-emulated-media";
+import { registerUncaughtExceptionHandler } from "./uncaught-exception";
 
 function resetEmulatedMedia(emulatedMedia: UseEmulatedMedia): void {
     if (!emulatedMedia.isEnabled()) {
@@ -27,6 +28,15 @@ export async function configure(options: {
     /** When enabled, any emulated CSS media features will be reset between runs */
     resetEmulatedMedia: boolean;
 
+    /**
+     * When enabled, uncaught exceptions are recorded (test title, attempt,
+     * error message and stack) and a root `after()` hook fails the spec,
+     * listing every recorded exception, even if the test passed on retry.
+     *
+     * @since v1.13.0
+     */
+    failOnUncaughtException?: boolean;
+
     afterEach: {
         htmlvalidate: boolean;
     };
@@ -38,6 +48,10 @@ export async function configure(options: {
      * application has configured this itself. */
     if (Cypress.testingType === "component") {
         config.teleportTarget = "#teleport";
+    }
+
+    if (options.failOnUncaughtException) {
+        registerUncaughtExceptionHandler();
     }
 
     if (options.afterEach.htmlvalidate) {

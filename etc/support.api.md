@@ -12,6 +12,7 @@ import { Plugin } from 'vue';
 export function configure(options: {
     fkuiVue?: typeof FkuiVue;
     resetEmulatedMedia: boolean;
+    failOnUncaughtException?: boolean;
     afterEach: {
         htmlvalidate: boolean;
     };

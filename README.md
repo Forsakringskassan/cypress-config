@@ -56,6 +56,7 @@ import { configure } from "@forsakringskassan/cypress-config/support";
 
 await configure({
     resetEmulatedMedia: true,
+    failOnUncaughtException: true,
     afterEach: {
         htmlvalidate: true,
     },
@@ -68,7 +69,28 @@ await configure({
 > Calling it multiple times is undefined behaviour.
 
 - `resetEmulatedMedia` - When enabled, any emulated CSS media features will be reset between runs.
+- `failOnUncaughtException` - When enabled, uncaught exceptions fail the spec even if the test passed on retry. See [Uncaught exceptions](#uncaught-exceptions).
 - `afterEach` - Enables features to automatically run after each test. See the various components for details.
+
+### Uncaught exceptions
+
+With `failOnUncaughtException: true` every uncaught exception (including unhandled promise rejections) is recorded with the test name, attempt number, error name, message and the first lines of the stack trace.
+The exception is also logged in the command log (`uncaught exception`).
+
+A root `after()` hook then fails the spec with an error listing every recorded exception.
+Since `after all` hooks are never retried this ensures that a test failing with an uncaught exception still fails the run even if it passed on retry, and that the actual error message ends up in the CI log:
+
+```
+"after all" hook for "...":
+⚠️ Suite failed because 1 uncaught exception occurred earlier (a passing retry does not clear this):
+
+1) in "FDatepickerField should ..." (attempt 1):
+    TypeError: Cannot read properties of null (reading 'focus')
+        at ...
+```
+
+> [!NOTE]
+> Returning `false` from `cy.on("uncaught:exception")` prevents the current test from failing but the exception is still recorded and fails the spec.
 
 For component tests a preconfigured `mount` function is available.
 It adds the following Vue plugins from `@fkui/vue`:
