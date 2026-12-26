@@ -1,5 +1,6 @@
 import { formatUncaughtExceptionReport } from "../support/helpers/format-error";
 import { getUncaughtExceptions } from "../support/uncaught-exception";
+import { suppressUncaughtException } from "@forsakringskassan/cypress-config/support";
 
 let thrown = 0;
 
@@ -93,6 +94,64 @@ describe("uncaught exception", () => {
                 message: "rejected boom",
                 unhandledRejection: true,
             });
+        });
+    });
+
+    it("should suppress exception with exact message", () => {
+        suppressUncaughtException("an expected boom happened");
+        triggerException("an expected boom happened");
+        cy.then(() => {
+            expect(getUncaughtExceptions()).to.have.length(0);
+        });
+    });
+
+    it("should suppress exception matching regexp", () => {
+        suppressUncaughtException(/expected boom/);
+        triggerException("another expected boom happened");
+        cy.then(() => {
+            expect(getUncaughtExceptions()).to.have.length(0);
+        });
+    });
+
+    it("should suppress unhandled promise rejection", () => {
+        suppressUncaughtException("rejected and suppressed");
+        let seen = 0;
+        cy.on("uncaught:exception", () => {
+            seen++;
+        });
+        cy.window().then((win) => {
+            void win.Promise.reject(new Error("rejected and suppressed"));
+        });
+        /* wait for the rejection to be reported */
+        cy.wrap(null).should(() => {
+            expect(seen).to.equal(1);
+        });
+        cy.then(() => {
+            expect(getUncaughtExceptions()).to.have.length(0);
+        });
+    });
+
+    it("should record exception when string is only a substring", () => {
+        suppressUncaughtException("unrelated");
+        cy.on("uncaught:exception", () => false);
+        triggerException("unrelated boom");
+        cy.then(() => {
+            const entries = getUncaughtExceptions().splice(0);
+            expect(entries.map((it) => it.message)).to.deep.equal([
+                "unrelated boom",
+            ]);
+        });
+    });
+
+    it("should not keep suppression from previous test", () => {
+        /* previous tests suppressed "an expected boom happened" */
+        cy.on("uncaught:exception", () => false);
+        triggerException("an expected boom happened");
+        cy.then(() => {
+            const entries = getUncaughtExceptions().splice(0);
+            expect(entries.map((it) => it.message)).to.deep.equal([
+                "an expected boom happened",
+            ]);
         });
     });
 });

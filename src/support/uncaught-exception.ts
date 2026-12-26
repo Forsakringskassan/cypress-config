@@ -8,6 +8,7 @@ import { getCurrentTest } from "./helpers/get-current-test";
 import { getGlobalStore } from "./helpers/get-global-store";
 import { getTestTitle } from "./helpers/get-test-title";
 import { safeLog } from "./helpers/safe-log";
+import { isSuppressedException } from "./suppress";
 
 declare module "./helpers/get-global-store" {
     interface GlobalStore {
@@ -25,7 +26,8 @@ export function getUncaughtExceptions(): UncaughtExceptionEntry[] {
 }
 
 /**
- * Record an uncaught exception.
+ * Record an uncaught exception, returns `false` if the error is suppressed
+ * by `suppressUncaughtException()` and should be ignored.
  *
  * @internal
  */
@@ -33,7 +35,11 @@ export function handleUncaughtException(
     err: unknown,
     runnable: Mocha.Runnable | undefined,
     promise: unknown,
-): undefined {
+): false | undefined {
+    if (isSuppressedException(err)) {
+        return false;
+    }
+
     const test = getCurrentTest() ?? runnable;
     const { name, message, stack } = normalizeError(err);
 
