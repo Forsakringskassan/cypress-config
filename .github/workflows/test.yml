@@ -27,7 +27,7 @@ jobs:
             - name: Install Cypress ${{ matrix.cypress-version }}
               run: npm install --no-save $(npx -y npm-min-peer cypress --major ${{ matrix.cypress-version }} --with-name)
             - name: Cypress Component Testing
-              uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
+              uses: cypress-io/github-action@ff1bfba8c015f37c569bbd298653c288a1914cb6 # v7.4.12
               with:
                   summary-title: "Component tests"
                   browser: chrome
